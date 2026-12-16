@@ -6,8 +6,8 @@ export const site = {
   tagline: 'Apply. Anywhere.',
   essence: 'Your future, approved.',
   promise: 'Your world-class education starts with one simple application.',
-  phone: '+977 1 5900000',
-  email: 'hello@iapply.example',
+  phone: '+9779740283181',
+  email: 'Kathmandu@iapplyglobal.com',
   social: '@iapply_global',
 };
 
@@ -103,13 +103,13 @@ export const partners = [
 ];
 
 export const branches = [
-  { city: 'Kathmandu', area: 'Putalisadak (Head Office)', phone: '+977 1 5900001', email: 'kathmandu@iapply.example' },
-  { city: 'Baneshwor', area: 'New Baneshwor', phone: '+977 1 5900002', email: 'baneshwor@iapply.example' },
-  { city: 'Kumaripati', area: 'Kumaripati, Lalitpur', phone: '+977 1 5900003', email: 'kumaripati@iapply.example' },
-  { city: 'Pokhara', area: 'Chipledhunga', phone: '+977 61 590000', email: 'pokhara@iapply.example' },
-  { city: 'Chitwan', area: 'Lions Chowk, Narayangarh', phone: '+977 56 590000', email: 'chitwan@iapply.example' },
-  { city: 'Butwal', area: 'Traffic Chowk', phone: '+977 71 590000', email: 'butwal@iapply.example' },
-  { city: 'Itahari', area: 'Itahari Chowk', phone: '+977 25 590000', email: 'itahari@iapply.example' },
+  { city: 'Kathmandu', area: 'Putalisadak (Head Office)', phone: '+9779740283181', email: 'Kathmandu@iapplyglobal.com' },
+  { city: 'Baneshwor', area: 'New Baneshwor', phone: '+9779740283181', email: 'Kathmandu@iapplyglobal.com' },
+  { city: 'Kumaripati', area: 'Kumaripati, Lalitpur', phone: '+9779740283181', email: 'Kathmandu@iapplyglobal.com' },
+  { city: 'Pokhara', area: 'Chipledhunga', phone: '+9779740283181', email: 'Kathmandu@iapplyglobal.com' },
+  { city: 'Chitwan', area: 'Lions Chowk, Narayangarh', phone: '+9779740283181', email: 'Kathmandu@iapplyglobal.com' },
+  { city: 'Butwal', area: 'Traffic Chowk', phone: '+9779740283181', email: 'Kathmandu@iapplyglobal.com' },
+  { city: 'Itahari', area: 'Itahari Chowk', phone: '+9779740283181', email: 'Kathmandu@iapplyglobal.com' },
 ];
 
 export const faqs = [

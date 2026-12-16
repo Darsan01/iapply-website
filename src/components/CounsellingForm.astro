@@ -22,11 +22,11 @@ import { destinations } from '../data/destinations';
   </div>
   <div>
     <label for="cf-phone" class="mb-1.5 block text-sm font-bold text-ink-900">Phone / WhatsApp</label>
-    <input id="cf-phone" name="phone" required placeholder="+977 98XXXXXXXX" class="field" />
+    <input id="cf-phone" name="phone" required placeholder="+9779740283181" class="field" />
   </div>
   <div>
     <label for="cf-email" class="mb-1.5 block text-sm font-bold text-ink-900">Email</label>
-    <input id="cf-email" name="email" type="email" required placeholder="you@example.com" class="field" />
+    <input id="cf-email" name="email" type="email" required placeholder="Kathmandu@iapplyglobal.com" class="field" />
   </div>
   <div>
     <label for="cf-destination" class="mb-1.5 block text-sm font-bold text-ink-900">Dream destination</label>
@@ -47,7 +47,7 @@ import { destinations } from '../data/destinations';
   <div>
     <label for="cf-branch" class="mb-1.5 block text-sm font-bold text-ink-900">Nearest branch</label>
     <select id="cf-branch" name="branch" class="field">
-      {branches.map((b) => <option>{b.city}</option>)}
+      {branches.filter((b) => b.city === 'Kathmandu').map((b) => <option>{b.city}</option>)}
       <option>Online / Video call</option>
     </select>
   </div>
