@@ -188,6 +188,25 @@ export const destinations: Destination[] = [
     work: '20 hrs/week',
   },
   {
+    slug: 'malta',
+    name: 'Malta',
+    region: 'Europe',
+    image: img('photo-1673660739548-4fef3f8ce8b5'),
+    tagline: 'English-taught study and Mediterranean life',
+    intro:
+      'Malta offers English-language education in the heart of the Mediterranean. Entry requirements vary by institution and course: some providers may consider lower GPAs or study gaps, and alternatives to IELTS or PTE may be available.',
+    whyStudy: [
+      'Study in English in a Mediterranean, EU setting',
+      'Some institutions assess lower GPAs or study gaps case by case',
+      'IELTS/PTE alternatives or waivers may be available by course',
+      'Tuition and program options vary across institutions',
+    ],
+    topUniversities: ['University of Malta', 'Malta College of Arts, Science and Technology (MCAST)', 'American University of Malta', 'Global College Malta'],
+    intakes: 'September & February (varies by institution)',
+    tuition: 'Varies by program and institution',
+    work: 'Up to 20 hrs/week where eligible; Jobsplus permit required',
+  },
+  {
     slug: 'new-zealand',
     name: 'New Zealand',
     region: 'Australia & NZ',

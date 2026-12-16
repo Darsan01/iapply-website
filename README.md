@@ -29,7 +29,7 @@ Push this folder to GitHub, then connect it to **Cloudflare Pages**, **Netlify**
 ## Pages (all static, generated from data)
 
 - Home — animated hero, stats, destinations, services, scholarships, values, stories, guides, events, FAQ + form
-- 14 destination pages — `/destinations/<country>/`
+- 15 destination pages — `/destinations/<country>/`
 - Course Finder with live filters — `/course-finder/`
 - Scholarships finder + detail pages — `/scholarships/`
 - Services + the 6-step journey — `/services/`

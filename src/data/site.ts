@@ -21,7 +21,7 @@ export const values = [
 ];
 
 export const stats = [
-  { value: 14, suffix: '', label: 'Destination countries' },
+  { value: 15, suffix: '', label: 'Destination countries' },
   { value: 250, suffix: '+', label: 'University partners' },
   { value: 400, suffix: '+', label: 'Scholarships tracked' },
   { value: 98, suffix: '%', label: 'Visa success rate' },
