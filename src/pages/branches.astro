@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { branches } from '../data/site';
+---
+
+<BaseLayout
+  title="Our Branches in Nepal — iApply"
+  description="Visit iApply in Kathmandu, Baneshwor, Kumaripati, Pokhara, Chitwan, Butwal and Itahari for free study-abroad counselling."
+>
+  <section class="relative overflow-hidden bg-ink-950 pb-20 pt-40 text-white">
+    <div class="aurora"></div>
+    <div class="dot-grid absolute inset-0 opacity-40"></div>
+    <div class="relative mx-auto max-w-7xl px-5 lg:px-8">
+      <p data-reveal class="text-sm font-extrabold uppercase tracking-[0.25em] text-accent-300">7 branches across Nepal</p>
+      <h1 data-reveal class="mt-4 font-display text-5xl font-extrabold tracking-tight sm:text-6xl">
+        Come say <span class="text-gradient">hello</span>
+      </h1>
+      <p data-reveal class="mt-5 max-w-2xl text-lg leading-relaxed text-white/75">
+        Walk in for a free counselling session, or book ahead and skip the wait.
+        Every branch offers the full service — shortlisting, scholarships, applications and visas.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-5 py-20 lg:px-8">
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {branches.map((b, i) => (
+        <article data-reveal data-reveal-delay={String((i % 3) * 0.08)} class="lift rounded-[1.8rem] border border-brand-100 bg-white p-8 shadow-lg shadow-brand-100/60">
+          <span class="grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-brand-500 to-accent-500 shadow-lg shadow-brand-600/30">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+          <h2 class="mt-5 font-display text-2xl font-extrabold text-ink-950">{b.city}</h2>
+          <p class="mt-1 font-semibold text-slate-500">{b.area}</p>
+          <div class="mt-5 space-y-1.5 border-t border-slate-100 pt-5 text-sm">
+            <p><a href={`tel:${b.phone.replace(/\s/g, '')}`} class="font-bold text-brand-700 hover:text-brand-600">{b.phone}</a></p>
+            <p><a href={`mailto:${b.email}`} class="font-semibold text-slate-600 hover:text-brand-700">{b.email}</a></p>
+            <p class="text-slate-500">Sun–Fri, 9:30am–5:30pm</p>
+          </div>
+          <a href="/free-consultation/" class="mt-6 inline-block font-display font-extrabold text-brand-600 hover:text-brand-700">
+            Book at this branch →
+          </a>
+        </article>
+      ))}
+
+      <article data-reveal class="relative overflow-hidden rounded-[1.8rem] bg-ink-950 p-8 text-white">
+        <div class="aurora"></div>
+        <div class="relative">
+          <h2 class="font-display text-2xl font-extrabold leading-snug">Not near a branch?</h2>
+          <p class="mt-2.5 leading-relaxed text-white/70">
+            Book a video counselling session from anywhere in Nepal — same counsellors, same free advice.
+          </p>
+          <a href="/free-consultation/" class="btn-gold mt-6 inline-block rounded-full px-6 py-3 font-display font-extrabold">
+            Book Online Session
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

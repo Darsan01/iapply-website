@@ -1,0 +1,103 @@
+---
+import { site } from '../data/site';
+import { destinations } from '../data/destinations';
+
+const regions = [...new Set(destinations.map((d) => d.region))];
+const nav = [
+  { label: 'Course Finder', href: '/course-finder/' },
+  { label: 'Scholarships', href: '/scholarships/' },
+  { label: 'Services', href: '/services/' },
+  { label: 'Guides', href: '/guides/' },
+  { label: 'Events', href: '/events/' },
+];
+---
+
+<header id="site-header" class="fixed inset-x-0 top-0 z-50">
+  <div class="mx-auto flex max-w-screen-2xl items-center justify-between gap-4 px-5 py-4 lg:gap-6 lg:px-8 2xl:px-10">
+    <a href="/" class="shrink-0" aria-label={`${site.name} home`}>
+      <img src="/logo-reversed.png" alt="iApply" class="h-10 w-auto sm:h-11" />
+    </a>
+
+    <nav aria-label="Primary navigation" class="hidden shrink-0 items-center gap-4 text-sm font-semibold text-white/90 xl:flex 2xl:gap-6">
+      <div class="group relative">
+        <button aria-haspopup="true" class="nav-link flex items-center gap-1.5 whitespace-nowrap py-2 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-400">
+          Destinations
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="invisible absolute left-1/2 top-full w-[560px] -translate-x-1/2 translate-y-3 rounded-3xl border border-brand-100 bg-white p-6 text-ink-950 opacity-0 shadow-2xl shadow-ink-950/30 transition-all duration-300 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+          <div class="grid grid-cols-3 gap-5">
+            {regions.map((region) => (
+              <div>
+                <p class="mb-2 text-xs font-bold uppercase tracking-widest text-accent-500">{region}</p>
+                <ul class="space-y-1.5">
+                  {destinations.filter((d) => d.region === region).map((d) => (
+                    <li>
+                      <a href={`/destinations/${d.slug}/`} class="block rounded-lg px-2 py-1 text-sm font-medium text-slate-700 transition-colors hover:bg-brand-50 hover:text-brand-700">
+                        {d.name}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+      {nav.map((item) => (
+        <a href={item.href} class="nav-link whitespace-nowrap transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-400">{item.label}</a>
+      ))}
+      <div class="group relative">
+        <button aria-haspopup="true" class="nav-link flex items-center gap-1.5 whitespace-nowrap py-2 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-400">
+          Company
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="invisible absolute right-0 top-full w-52 translate-y-3 rounded-3xl border border-brand-100 bg-white p-3 text-ink-950 opacity-0 shadow-2xl shadow-ink-950/30 transition-all duration-300 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+          <a href="/about/" class="block rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-brand-50">About Us</a>
+          <a href="/branches/" class="block rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-brand-50">Our Branches</a>
+          <a href="/language-prep/" class="block rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-brand-50">Language Prep</a>
+          <a href="/student-essentials/" class="block rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-brand-50">Student Essentials</a>
+          <a href="/news/" class="block rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-brand-50">News</a>
+          <a href="/careers/" class="block rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-brand-50">Careers</a>
+          <a href="/contact/" class="block rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-brand-50">Contact</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="flex shrink-0 items-center gap-3 lg:gap-5">
+      <a href={`tel:${site.phone.replace(/\s/g, '')}`} class="hidden items-center gap-2 whitespace-nowrap text-sm font-bold text-white/90 transition-colors hover:text-white 2xl:flex">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        {site.phone}
+      </a>
+      <a href="/free-consultation/" class="btn-gold hidden whitespace-nowrap rounded-full px-6 py-3 text-sm font-bold xl:inline-flex">
+        Book Free Counselling
+      </a>
+      <button id="menu-btn" class="grid h-11 w-11 place-items-center rounded-xl glass text-white transition-colors hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white xl:hidden" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="hidden max-h-[82vh] overflow-y-auto px-5 pb-6 xl:hidden">
+    <div class="rounded-3xl bg-white p-5 shadow-2xl">
+      <p class="mb-2 text-xs font-bold uppercase tracking-widest text-accent-500">Destinations</p>
+      <div class="grid grid-cols-2 gap-1 sm:grid-cols-3">
+        {destinations.map((d) => (
+          <a href={`/destinations/${d.slug}/`} class="rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-brand-50">{d.name}</a>
+        ))}
+      </div>
+      <div class="mt-4 grid grid-cols-2 gap-1 border-t border-slate-100 pt-4">
+        {nav.map((item) => (
+          <a href={item.href} class="rounded-lg px-3 py-2 font-semibold text-slate-700 hover:bg-brand-50">{item.label}</a>
+        ))}
+        <a href="/language-prep/" class="rounded-lg px-3 py-2 font-semibold text-slate-700 hover:bg-brand-50">Language Prep</a>
+        <a href="/student-essentials/" class="rounded-lg px-3 py-2 font-semibold text-slate-700 hover:bg-brand-50">Student Essentials</a>
+        <a href="/about/" class="rounded-lg px-3 py-2 font-semibold text-slate-700 hover:bg-brand-50">About Us</a>
+        <a href="/branches/" class="rounded-lg px-3 py-2 font-semibold text-slate-700 hover:bg-brand-50">Branches</a>
+        <a href="/news/" class="rounded-lg px-3 py-2 font-semibold text-slate-700 hover:bg-brand-50">News</a>
+        <a href="/careers/" class="rounded-lg px-3 py-2 font-semibold text-slate-700 hover:bg-brand-50">Careers</a>
+        <a href="/contact/" class="rounded-lg px-3 py-2 font-semibold text-slate-700 hover:bg-brand-50">Contact</a>
+      </div>
+      <a href="/free-consultation/" class="btn-gold mt-4 block rounded-full px-5 py-3.5 text-center font-bold text-white">Book Free Counselling</a>
+    </div>
+  </div>
+</header>

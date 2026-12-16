@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { guides } from '../../data/guides';
+---
+
+<BaseLayout
+  title="Study Guides — iApply"
+  description="Honest, plain-word guides for Nepali students: entry requirements, costs, English tests, SOPs, visa interviews and fully-funded scholarships."
+>
+  <section class="relative overflow-hidden bg-ink-950 pb-20 pt-40 text-white">
+    <div class="aurora"></div>
+    <div class="dot-grid absolute inset-0 opacity-40"></div>
+    <div class="relative mx-auto max-w-7xl px-5 lg:px-8">
+      <p data-reveal class="text-sm font-extrabold uppercase tracking-[0.25em] text-accent-300">Study guides</p>
+      <h1 data-reveal class="mt-4 max-w-3xl font-display text-5xl font-extrabold tracking-tight sm:text-6xl">
+        No jargon.<br /><span class="text-gradient">Just answers.</span>
+      </h1>
+      <p data-reveal class="mt-5 max-w-2xl text-lg leading-relaxed text-white/75">
+        Written by counsellors, in plain words, for Nepali students and parents
+        making one of the biggest decisions of their lives.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-5 py-20 lg:px-8">
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {guides.map((g, i) => (
+        <a href={`/guides/${g.slug}/`} data-reveal data-reveal-delay={String((i % 3) * 0.08)} class="tilt group flex flex-col rounded-[1.8rem] border border-brand-100 bg-white p-8 shadow-lg shadow-brand-100/60">
+          <div class="flex items-center justify-between gap-3">
+            <span class="rounded-full bg-brand-50 px-3 py-1 text-xs font-extrabold text-brand-700">{g.category}</span>
+            <span class="text-xs font-bold text-slate-400">{g.readTime}</span>
+          </div>
+          <h2 class="mt-4 font-display text-xl font-bold leading-snug text-ink-950 group-hover:text-brand-700">{g.title}</h2>
+          <p class="mt-2.5 flex-1 leading-relaxed text-slate-600">{g.excerpt}</p>
+          <p class="mt-6 border-t border-slate-100 pt-4 text-sm font-bold text-accent-500">
+            Read guide → <span class="float-right font-semibold text-slate-400">{g.updated}</span>
+          </p>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,66 @@
+---
+import { site, branches } from '../data/site';
+import { destinations } from '../data/destinations';
+---
+
+<footer class="relative overflow-hidden bg-ink-950 text-white">
+  <div class="aurora opacity-70"></div>
+  <div class="relative mx-auto max-w-7xl px-5 pb-10 pt-20 lg:px-8">
+    <div class="grid gap-12 md:grid-cols-2 lg:grid-cols-5">
+      <div class="lg:col-span-2">
+        <img src="/logo-reversed.png" alt="iApply" class="h-12 w-auto" />
+        <p class="mt-4 font-display text-lg font-semibold">
+          Apply. <span class="text-accent-400">Anywhere.</span>
+        </p>
+        <p class="mt-2 max-w-sm text-sm leading-relaxed text-white/65">
+          {site.promise} Free counselling, honest advice and end-to-end support from Nepal to your campus.
+        </p>
+        <p class="mt-5 text-sm font-semibold text-white/85">{site.phone}</p>
+        <p class="text-sm text-white/65">{site.email} · {site.social}</p>
+      </div>
+
+      <div>
+        <h3 class="font-display text-sm font-bold uppercase tracking-widest text-white/50">Destinations</h3>
+        <ul class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm lg:grid-cols-1">
+          {destinations.slice(0, 8).map((d) => (
+            <li><a href={`/destinations/${d.slug}/`} class="text-white/75 transition-colors hover:text-accent-300">{d.name}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-display text-sm font-bold uppercase tracking-widest text-white/50">Explore</h3>
+        <ul class="mt-4 space-y-2 text-sm">
+          <li><a href="/course-finder/" class="text-white/75 transition-colors hover:text-accent-300">Course Finder</a></li>
+          <li><a href="/scholarships/" class="text-white/75 transition-colors hover:text-accent-300">Scholarships</a></li>
+          <li><a href="/services/" class="text-white/75 transition-colors hover:text-accent-300">Services</a></li>
+          <li><a href="/language-prep/" class="text-white/75 transition-colors hover:text-accent-300">Language Prep</a></li>
+          <li><a href="/guides/" class="text-white/75 transition-colors hover:text-accent-300">Study Guides</a></li>
+          <li><a href="/events/" class="text-white/75 transition-colors hover:text-accent-300">Events</a></li>
+          <li><a href="/student-essentials/" class="text-white/75 transition-colors hover:text-accent-300">Student Essentials</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-display text-sm font-bold uppercase tracking-widest text-white/50">Company</h3>
+        <ul class="mt-4 space-y-2 text-sm">
+          <li><a href="/about/" class="text-white/75 transition-colors hover:text-accent-300">About Us</a></li>
+          <li><a href="/branches/" class="text-white/75 transition-colors hover:text-accent-300">Our Branches</a></li>
+          <li><a href="/news/" class="text-white/75 transition-colors hover:text-accent-300">News</a></li>
+          <li><a href="/careers/" class="text-white/75 transition-colors hover:text-accent-300">Careers</a></li>
+          <li><a href="/contact/" class="text-white/75 transition-colors hover:text-accent-300">Contact</a></li>
+          <li><a href="/free-consultation/" class="font-bold text-accent-300 transition-colors hover:text-accent-400">Book Free Counselling</a></li>
+        </ul>
+        <p class="mt-6 text-xs leading-relaxed text-white/45">
+          Head office: {branches[0].area}, {branches[0].city}
+        </p>
+      </div>
+    </div>
+
+    <div class="swoosh mt-14 opacity-70"></div>
+    <div class="mt-7 flex flex-col items-center justify-between gap-3 text-xs text-white/45 sm:flex-row">
+      <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+      <p class="font-display font-semibold tracking-wide">YOUR FUTURE, <span class="text-accent-400">APPROVED.</span></p>
+    </div>
+  </div>
+</footer>

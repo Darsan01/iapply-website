@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { events } from '../data/events';
+---
+
+<BaseLayout
+  title="Events, Fairs & Webinars — iApply"
+  description="Upcoming university fairs, scholarship webinars and open days across Nepal and online. All iApply events are free."
+>
+  <section class="relative overflow-hidden bg-ink-950 pb-20 pt-40 text-white">
+    <div class="aurora"></div>
+    <div class="dot-grid absolute inset-0 opacity-40"></div>
+    <div class="relative mx-auto max-w-7xl px-5 lg:px-8">
+      <p data-reveal class="text-sm font-extrabold uppercase tracking-[0.25em] text-accent-300">Events</p>
+      <h1 data-reveal class="mt-4 max-w-3xl font-display text-5xl font-extrabold tracking-tight sm:text-6xl">
+        Meet universities.<br /><span class="text-gradient">Ask anything.</span>
+      </h1>
+      <p data-reveal class="mt-5 max-w-2xl text-lg leading-relaxed text-white/75">
+        Fairs, webinars and workshops across Nepal and online — every event is free,
+        and every question is welcome.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-5 py-20 lg:px-8">
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {events.map((e, i) => (
+        <article data-reveal data-reveal-delay={String((i % 3) * 0.08)} class="tilt flex flex-col rounded-[1.8rem] border border-brand-100 bg-white p-8 shadow-lg shadow-brand-100/60">
+          <div class="flex items-center justify-between gap-3">
+            <span class="rounded-full bg-accent-500/10 px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-widest text-accent-500">{e.type}</span>
+            <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-extrabold text-emerald-600">Free entry</span>
+          </div>
+          <h2 class="mt-5 font-display text-xl font-bold leading-snug text-ink-950">{e.title}</h2>
+          <p class="mt-2.5 flex-1 leading-relaxed text-slate-600">{e.description}</p>
+          <dl class="mt-6 space-y-1.5 border-t border-slate-100 pt-5 text-sm">
+            <p class="font-bold text-ink-950">{e.date} · {e.time}</p>
+            <p class="font-semibold text-slate-500">{e.location}</p>
+          </dl>
+          <a href="/free-consultation/" class="mt-6 inline-block font-display font-bold text-accent-500 hover:text-accent-400">
+            Reserve my free seat →
+          </a>
+        </article>
+      ))}
+    </div>
+
+    <div data-reveal class="mt-16 rounded-[2rem] border border-brand-100 bg-brand-50 p-10 text-center">
+      <h2 class="font-display text-2xl font-extrabold text-ink-950">Can't make an event?</h2>
+      <p class="mx-auto mt-2 max-w-xl text-slate-600">
+        Book a free one-to-one counselling session instead — in branch or on video call,
+        at a time that suits you.
+      </p>
+      <a href="/free-consultation/" class="btn-gold mt-6 inline-block rounded-full px-8 py-3.5 font-display font-bold text-white">
+        Book Free Counselling
+      </a>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,435 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CounsellingForm from '../components/CounsellingForm.astro';
+import { site, stats, services, testimonials, partners, faqs, values } from '../data/site';
+import { destinations } from '../data/destinations';
+import { scholarships } from '../data/scholarships';
+import { guides } from '../data/guides';
+import { events } from '../data/events';
+
+const featured = scholarships.slice(0, 6);
+const topDestinations = destinations.slice(0, 8);
+
+const icons: Record<string, string> = {
+  compass: '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
+  target: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+  file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8"/>',
+  award: '<circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/>',
+  stamp: '<path d="M5 22h14"/><path d="M19 22v-4a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v4"/><path d="M12 16v-6"/><circle cx="12" cy="7" r="3"/>',
+  plane: '<path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/>',
+};
+---
+
+<BaseLayout>
+  <!-- ================= HERO ================= -->
+  <section class="relative overflow-hidden bg-ink-950 pb-24 pt-36 text-white lg:pb-32 lg:pt-44">
+    <div class="aurora"></div>
+    <div class="dot-grid absolute inset-0 opacity-40"></div>
+    <img
+      src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=2000&q=80"
+      alt=""
+      class="absolute inset-0 h-full w-full object-cover opacity-25"
+      data-parallax="0.12"
+      loading="eager"
+    />
+    <div class="absolute inset-0 bg-gradient-to-b from-ink-950/70 via-ink-950/30 to-ink-950"></div>
+
+    <div class="relative mx-auto max-w-7xl px-5 lg:px-8">
+      <div class="max-w-3xl">
+        <p data-hero class="glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-bold text-white">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-400 opacity-75"></span>
+            <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-accent-500"></span>
+          </span>
+          Admissions open for 2027 intakes
+        </p>
+        <h1 data-hero class="mt-6 font-display text-6xl font-extrabold leading-[1.02] tracking-tight sm:text-7xl lg:text-8xl">
+          Apply.<br />
+          <span class="text-gradient">Anywhere.</span>
+        </h1>
+        <p data-hero class="mt-6 max-w-xl text-lg leading-relaxed text-white/80 sm:text-xl">
+          Your world-class education starts with <strong class="text-white">one simple application</strong>.
+          Free counselling, honest advice and scholarship hunting across 14 countries.
+        </p>
+        <div data-hero class="mt-9 flex flex-wrap items-center gap-4">
+          <a href="/free-consultation/" class="btn-gold rounded-full px-8 py-4 font-display text-base font-bold">
+            Book Free Counselling
+          </a>
+          <a href="/course-finder/" class="glass rounded-full px-8 py-4 font-display text-base font-bold text-white transition-colors hover:bg-white/15">
+            Find Your Course
+          </a>
+        </div>
+        <div data-hero class="mt-9 flex items-center gap-3 text-sm text-white/70">
+          <div class="flex -space-x-2.5">
+            {['AS', 'BT', 'PK', 'RA'].map((ini) => (
+              <span class="grid h-9 w-9 place-items-center rounded-full border-2 border-ink-950 bg-gradient-to-br from-brand-500 to-accent-500 text-[11px] font-extrabold text-white">{ini}</span>
+            ))}
+          </div>
+          <p><strong class="text-white">4.9/5</strong> from thousands of Nepali students placed worldwide</p>
+        </div>
+      </div>
+
+      <!-- Floating glass cards -->
+      <div class="pointer-events-none absolute right-8 top-24 hidden xl:block">
+        <div class="glass floaty w-72 rounded-3xl p-5" data-hero-card>
+          <p class="text-xs font-bold uppercase tracking-widest text-accent-300">Latest offer</p>
+          <p class="mt-2 font-display text-lg font-bold leading-snug">MSc Data Science<br />University of Leeds</p>
+          <p class="mt-2 inline-block rounded-full bg-accent-500/25 px-3 py-1 text-xs font-extrabold text-accent-300">+ £5,000 scholarship</p>
+        </div>
+        <div class="glass floaty-slow ml-16 mt-6 w-64 rounded-3xl p-5" data-hero-card>
+          <p class="text-xs font-bold uppercase tracking-widest text-accent-300">Visa approved</p>
+          <p class="mt-2 font-display text-lg font-bold leading-snug">Canada study permit<br />in 19 days</p>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="mt-20 grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {stats.map((s, i) => (
+          <div data-reveal data-reveal-delay={String(i * 0.1)} class="glass rounded-3xl p-6 text-center">
+            <p class="font-display text-4xl font-extrabold lg:text-5xl">
+              <span data-count={s.value}>0</span><span class="text-accent-400">{s.suffix}</span>
+            </p>
+            <p class="mt-1.5 text-sm font-semibold text-white/65">{s.label}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PARTNER MARQUEE ================= -->
+  <section class="overflow-hidden border-b border-brand-100 bg-white py-8">
+    <p class="mb-5 text-center text-xs font-extrabold uppercase tracking-[0.25em] text-slate-400">
+      Our students study at
+    </p>
+    <div class="relative">
+      <div class="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-white to-transparent"></div>
+      <div class="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-white to-transparent"></div>
+      <div class="marquee-track items-center gap-14 pr-14">
+        {[...partners, ...partners].map((p) => (
+          <span class="whitespace-nowrap font-display text-lg font-bold text-slate-400 transition-colors hover:text-brand-700">{p}</span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DESTINATIONS ================= -->
+  <section id="destinations" class="mx-auto max-w-7xl px-5 py-24 lg:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div data-reveal>
+        <p class="text-sm font-extrabold uppercase tracking-[0.25em] text-accent-500">14 destinations</p>
+        <h2 class="mt-3 font-display text-4xl font-extrabold tracking-tight text-ink-950 sm:text-5xl">
+          Where will your<br />story <span class="text-gradient-red">begin?</span>
+        </h2>
+      </div>
+      <p data-reveal class="max-w-md text-slate-600">
+        Every country has a different superpower — one-year masters, full scholarships, PR pathways.
+        Tap a destination to see fees, intakes, work rights and top universities.
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {topDestinations.map((d, i) => (
+        <a
+          href={`/destinations/${d.slug}/`}
+          data-reveal
+          data-reveal-delay={String((i % 4) * 0.08)}
+          class="dest-card tilt group relative block overflow-hidden rounded-[1.8rem] bg-ink-900 shadow-xl shadow-ink-950/10"
+        >
+          <img src={d.image} alt={d.name} loading="lazy" class="h-72 w-full object-cover opacity-90" />
+          <div class="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/25 to-transparent"></div>
+          <div class="absolute inset-x-0 bottom-0 p-6 text-white">
+            <p class="text-xs font-extrabold uppercase tracking-widest text-accent-300">{d.region}</p>
+            <h3 class="mt-1 font-display text-2xl font-extrabold">{d.name}</h3>
+            <p class="mt-1 text-sm text-white/75">{d.tagline}</p>
+            <p class="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-white opacity-0 transition-all duration-500 group-hover:opacity-100">
+              Explore <span aria-hidden="true" class="text-accent-400">→</span>
+            </p>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <div data-reveal class="mt-10 flex flex-wrap justify-center gap-2.5">
+      {destinations.slice(8).map((d) => (
+        <a href={`/destinations/${d.slug}/`} class="rounded-full border border-brand-200 bg-white px-5 py-2.5 text-sm font-bold text-ink-900 transition-all hover:-translate-y-0.5 hover:border-accent-500 hover:text-accent-500">
+          {d.name}
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- ================= BRAND BANNER ================= -->
+  <section class="mx-auto max-w-7xl px-5 lg:px-8">
+    <div data-reveal class="overflow-hidden rounded-[2rem] shadow-2xl shadow-ink-950/25">
+      <img src="/brand-banner.jpg" alt="iApply — Apply Anywhere. Your world-class education starts with one simple application." class="w-full" loading="lazy" />
+    </div>
+  </section>
+
+  <!-- ================= SERVICES ================= -->
+  <section id="services" class="relative mt-24 overflow-hidden bg-ink-950 py-24 text-white">
+    <div class="aurora"></div>
+    <div class="relative mx-auto max-w-7xl px-5 lg:px-8">
+      <div class="mx-auto max-w-2xl text-center" data-reveal>
+        <p class="text-sm font-extrabold uppercase tracking-[0.25em] text-accent-300">End-to-end support</p>
+        <h2 class="mt-3 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">
+          We handle the hard parts.<br /><span class="text-gradient">You pack your bags.</span>
+        </h2>
+      </div>
+      <div class="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {services.map((s, i) => (
+          <div data-reveal data-reveal-delay={String((i % 3) * 0.1)} class="glass lift rounded-[1.8rem] p-8">
+            <span class="grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-brand-500 to-accent-500 shadow-lg shadow-accent-500/30">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={icons[s.icon]} />
+            </span>
+            <h3 class="mt-5 font-display text-xl font-bold">{s.title}</h3>
+            <p class="mt-2.5 leading-relaxed text-white/70">{s.text}</p>
+          </div>
+        ))}
+      </div>
+      <div data-reveal class="mt-12 text-center">
+        <a href="/services/" class="glass inline-block rounded-full px-8 py-4 font-display font-bold text-white transition-colors hover:bg-white/15">
+          See how it works →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SCHOLARSHIPS ================= -->
+  <section class="mx-auto max-w-7xl px-5 py-24 lg:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div data-reveal>
+        <p class="text-sm font-extrabold uppercase tracking-[0.25em] text-accent-500">Don't let money decide</p>
+        <h2 class="mt-3 font-display text-4xl font-extrabold tracking-tight text-ink-950 sm:text-5xl">
+          Scholarships worth<br /><span class="text-gradient-red">chasing</span>
+        </h2>
+      </div>
+      <a data-reveal href="/scholarships/" class="btn-gold rounded-full px-7 py-3.5 font-display font-bold text-white">
+        View all scholarships →
+      </a>
+    </div>
+
+    <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {featured.map((s, i) => (
+        <a href={`/scholarships/${s.slug}/`} data-reveal data-reveal-delay={String((i % 3) * 0.1)} class="tilt group block rounded-[1.8rem] border border-brand-100 bg-white p-7 shadow-lg shadow-brand-100/60">
+          <div class="flex items-center justify-between gap-3">
+            <span class="rounded-full bg-brand-50 px-3 py-1 text-xs font-extrabold text-brand-700">{s.country}</span>
+            <span class="rounded-full bg-accent-500/10 px-3 py-1 text-xs font-extrabold text-accent-500">{s.level}</span>
+          </div>
+          <h3 class="mt-4 font-display text-xl font-bold leading-snug text-ink-950 group-hover:text-brand-700">{s.title}</h3>
+          <p class="mt-1 text-sm font-semibold text-slate-500">{s.institution}</p>
+          <p class="mt-3 line-clamp-2 text-sm leading-relaxed text-slate-600">{s.summary}</p>
+          <div class="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
+            <p class="font-display font-extrabold text-brand-700">{s.amount}</p>
+            <p class="text-xs font-bold text-slate-400">Deadline: {s.deadline}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- ================= VALUES ================= -->
+  <section class="bg-brand-50 py-24">
+    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+      <div class="mx-auto max-w-2xl text-center" data-reveal>
+        <p class="text-sm font-extrabold uppercase tracking-[0.25em] text-accent-500">Why iApply</p>
+        <h2 class="mt-3 font-display text-4xl font-extrabold tracking-tight text-ink-950 sm:text-5xl">
+          Your future, <span class="text-gradient-red">approved.</span>
+        </h2>
+        <p class="mt-4 text-slate-600">
+          The “i” in iApply is you — the student at the centre of every application,
+          moving forward with confidence.
+        </p>
+      </div>
+      <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {values.map((v, i) => (
+          <div data-reveal data-reveal-delay={String((i % 3) * 0.08)} class="lift rounded-[1.8rem] bg-white p-8 shadow-lg shadow-brand-100/70">
+            <p class="font-display text-4xl font-extrabold text-brand-100">0{i + 1}</p>
+            <h3 class="mt-2 font-display text-lg font-bold text-ink-950">{v.title}</h3>
+            <p class="mt-2 leading-relaxed text-slate-600">{v.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TESTIMONIALS ================= -->
+  <section class="overflow-hidden bg-gradient-to-b from-white to-brand-50 py-24">
+    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+      <div class="mx-auto max-w-2xl text-center" data-reveal>
+        <p class="text-sm font-extrabold uppercase tracking-[0.25em] text-accent-500">Student stories</p>
+        <h2 class="mt-3 font-display text-4xl font-extrabold tracking-tight text-ink-950 sm:text-5xl">
+          They sat where<br />you're <span class="text-gradient-red">sitting now</span>
+        </h2>
+      </div>
+
+      <div data-reveal class="relative mx-auto mt-14 max-w-3xl">
+        <div class="overflow-hidden rounded-[2rem]">
+          <div id="testimonial-track" class="slider-track">
+            {testimonials.map((t) => (
+              <figure class="w-full shrink-0 rounded-[2rem] border border-brand-100 bg-white p-10 text-center shadow-xl shadow-brand-100/70 sm:p-14">
+                <div class="flex justify-center gap-1 text-accent-500">
+                  {Array.from({ length: 5 }).map(() => (
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  ))}
+                </div>
+                <blockquote class="mt-6 font-display text-xl font-medium leading-relaxed text-ink-900 sm:text-2xl">
+                  “{t.quote}”
+                </blockquote>
+                <figcaption class="mt-7">
+                  <span class="mx-auto grid h-14 w-14 place-items-center rounded-full bg-gradient-to-br from-brand-700 to-accent-500 font-display text-lg font-extrabold text-white">
+                    {t.name.split(' ').map((w) => w[0]).join('')}
+                  </span>
+                  <p class="mt-3 font-display font-bold text-ink-950">{t.name}</p>
+                  <p class="text-sm font-semibold text-brand-700">{t.course}</p>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+        <div class="mt-7 flex items-center justify-center gap-3">
+          <button id="t-prev" aria-label="Previous story" class="grid h-11 w-11 place-items-center rounded-full border border-brand-200 bg-white font-bold text-brand-700 transition-all hover:bg-brand-700 hover:text-white">←</button>
+          <div id="t-dots" class="flex gap-2"></div>
+          <button id="t-next" aria-label="Next story" class="grid h-11 w-11 place-items-center rounded-full border border-brand-200 bg-white font-bold text-brand-700 transition-all hover:bg-brand-700 hover:text-white">→</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GUIDES + EVENTS ================= -->
+  <section class="mx-auto max-w-7xl px-5 py-24 lg:px-8">
+    <div class="grid gap-14 lg:grid-cols-2">
+      <div>
+        <div data-reveal class="flex items-end justify-between gap-4">
+          <h2 class="font-display text-3xl font-extrabold text-ink-950">Latest guides</h2>
+          <a href="/guides/" class="font-display font-bold text-accent-500 hover:text-accent-400">All guides →</a>
+        </div>
+        <div class="mt-8 space-y-4">
+          {guides.slice(0, 3).map((g, i) => (
+            <a href={`/guides/${g.slug}/`} data-reveal data-reveal-delay={String(i * 0.07)} class="lift block rounded-3xl border border-brand-100 bg-white p-6 shadow-lg shadow-brand-100/60">
+              <span class="rounded-full bg-brand-50 px-3 py-1 text-xs font-extrabold text-brand-700">{g.category}</span>
+              <h3 class="mt-3 font-display text-lg font-bold leading-snug text-ink-950">{g.title}</h3>
+              <p class="mt-1.5 line-clamp-2 text-sm leading-relaxed text-slate-600">{g.excerpt}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+      <div>
+        <div data-reveal class="flex items-end justify-between gap-4">
+          <h2 class="font-display text-3xl font-extrabold text-ink-950">Upcoming events</h2>
+          <a href="/events/" class="font-display font-bold text-accent-500 hover:text-accent-400">All events →</a>
+        </div>
+        <div class="mt-8 space-y-4">
+          {events.slice(0, 3).map((e, i) => (
+            <a href="/events/" data-reveal data-reveal-delay={String(i * 0.07)} class="lift flex gap-5 rounded-3xl border border-brand-100 bg-white p-6 shadow-lg shadow-brand-100/60">
+              <div class="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-ink-900 text-center text-white">
+                <div>
+                  <p class="font-display text-lg font-extrabold leading-none">{e.date.split(' ')[1]}</p>
+                  <p class="mt-1 text-[11px] font-bold uppercase tracking-widest text-accent-300">{e.date.split(' ')[2]}</p>
+                </div>
+              </div>
+              <div>
+                <span class="rounded-full bg-accent-500/10 px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-widest text-accent-500">{e.type}</span>
+                <h3 class="mt-2 font-display font-bold leading-snug text-ink-950">{e.title}</h3>
+                <p class="mt-1 text-sm font-semibold text-slate-500">{e.location}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ + FORM ================= -->
+  <section class="mx-auto max-w-7xl px-5 pb-24 lg:px-8">
+    <div class="grid items-start gap-14 lg:grid-cols-2">
+      <div>
+        <div data-reveal>
+          <p class="text-sm font-extrabold uppercase tracking-[0.25em] text-accent-500">Questions, answered</p>
+          <h2 class="mt-3 font-display text-4xl font-extrabold tracking-tight text-ink-950 sm:text-5xl">
+            Everything you're<br /><span class="text-gradient-red">wondering</span>
+          </h2>
+        </div>
+        <div class="mt-10 space-y-4">
+          {faqs.map((f, i) => (
+            <div data-reveal data-reveal-delay={String(i * 0.07)} class="faq-item rounded-3xl border border-brand-100 bg-white shadow-sm">
+              <button class="faq-q flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-display font-bold text-ink-950">
+                {f.q}
+                <svg class="faq-chevron shrink-0 text-accent-500" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="faq-body">
+                <div class="overflow-hidden">
+                  <p class="px-6 pb-6 leading-relaxed text-slate-600">{f.a}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div data-reveal class="relative">
+        <div class="absolute -inset-3 rounded-[2.4rem] bg-gradient-to-br from-brand-700 via-brand-500 to-accent-500 opacity-20 blur-2xl"></div>
+        <div class="relative rounded-[2rem] border border-brand-100 bg-white p-8 shadow-2xl sm:p-10">
+          <img src="/logo-colour.png" alt="iApply" class="h-9 w-auto" />
+          <h3 class="mt-4 font-display text-3xl font-extrabold text-ink-950">Book your free counselling</h3>
+          <p class="mt-2 text-slate-600">
+            Tell us where you want to go. A counsellor will call you within one working day with a plan.
+          </p>
+          <div class="mt-7">
+            <CounsellingForm />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { gsap } from 'gsap';
+
+    gsap.fromTo(
+      '[data-hero]',
+      { opacity: 0, y: 40 },
+      { opacity: 1, y: 0, duration: 1.1, stagger: 0.13, ease: 'power3.out', delay: 0.15 }
+    );
+    gsap.fromTo(
+      '[data-hero-card]',
+      { opacity: 0, x: 60, rotate: 3 },
+      { opacity: 1, x: 0, rotate: 0, duration: 1.2, stagger: 0.2, ease: 'power3.out', delay: 0.7 }
+    );
+
+    const track = document.getElementById('testimonial-track');
+    const dotsWrap = document.getElementById('t-dots');
+    if (track && dotsWrap) {
+      const total = track.children.length;
+      let index = 0;
+      let timer: ReturnType<typeof setInterval>;
+      const dots: HTMLButtonElement[] = [];
+      for (let i = 0; i < total; i++) {
+        const dot = document.createElement('button');
+        dot.setAttribute('aria-label', `Go to story ${i + 1}`);
+        dot.className = 'h-2.5 rounded-full transition-all duration-500';
+        dot.addEventListener('click', () => { go(i); restart(); });
+        dotsWrap.appendChild(dot);
+        dots.push(dot);
+      }
+      const paint = () => {
+        dots.forEach((d, i) => {
+          d.style.width = i === index ? '28px' : '10px';
+          d.style.background = i === index ? '#e80112' : '#b9c9ec';
+        });
+      };
+      const go = (i: number) => {
+        index = (i + total) % total;
+        track.style.transform = `translateX(-${index * 100}%)`;
+        paint();
+      };
+      const restart = () => {
+        clearInterval(timer);
+        timer = setInterval(() => go(index + 1), 5500);
+      };
+      document.getElementById('t-prev')?.addEventListener('click', () => { go(index - 1); restart(); });
+      document.getElementById('t-next')?.addEventListener('click', () => { go(index + 1); restart(); });
+      go(0);
+      restart();
+    }
+  </script>
+</BaseLayout>

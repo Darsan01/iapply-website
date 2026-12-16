@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { services } from '../data/site';
+
+const icons: Record<string, string> = {
+  compass: '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
+  target: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+  file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8"/>',
+  award: '<circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/>',
+  stamp: '<path d="M5 22h14"/><path d="M19 22v-4a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v4"/><path d="M12 16v-6"/><circle cx="12" cy="7" r="3"/>',
+  plane: '<path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/>',
+};
+
+const journey = [
+  { step: 'Free counselling', text: 'We learn your grades, budget and dreams — then tell you honestly what is possible.' },
+  { step: 'Shortlist & scholarships', text: 'Universities matched to your profile, with every scholarship you qualify for mapped out.' },
+  { step: 'Applications', text: 'SOPs, references and documents polished and submitted before deadlines.' },
+  { step: 'Offers & decisions', text: 'We compare your offers — fees, scholarships, cities — and help you choose with confidence.' },
+  { step: 'Visa & departure', text: 'Financial documents, mock interviews, accommodation and a pre-departure briefing.' },
+  { step: 'Arrival & beyond', text: 'Airport pickup guidance, banking, SIM cards and a Nepali student community waiting for you.' },
+];
+---
+
+<BaseLayout
+  title="Our Services — iApply"
+  description="Free counselling, university shortlisting, scholarship hunting, application support and visa guidance for Nepali students applying anywhere."
+>
+  <section class="relative overflow-hidden bg-ink-950 pb-20 pt-40 text-white">
+    <div class="aurora"></div>
+    <div class="dot-grid absolute inset-0 opacity-40"></div>
+    <div class="relative mx-auto max-w-7xl px-5 lg:px-8">
+      <p data-reveal class="text-sm font-extrabold uppercase tracking-[0.25em] text-accent-300">Our services</p>
+      <h1 data-reveal class="mt-4 max-w-3xl font-display text-5xl font-extrabold tracking-tight sm:text-6xl">
+        Everything handled.<br /><span class="text-gradient">One simple application.</span>
+      </h1>
+      <p data-reveal class="mt-5 max-w-2xl text-lg leading-relaxed text-white/75">
+        From your first question to your first day on campus, one team walks with you.
+        Counselling is free — universities pay us when you enrol, so our advice stays honest.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-5 py-20 lg:px-8">
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {services.map((s, i) => (
+        <div data-reveal data-reveal-delay={String((i % 3) * 0.1)} class="tilt rounded-[1.8rem] border border-brand-100 bg-white p-8 shadow-lg shadow-brand-100/60">
+          <span class="grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-brand-700 to-brand-500 shadow-lg shadow-brand-700/30">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={icons[s.icon]} />
+          </span>
+          <h2 class="mt-5 font-display text-xl font-bold text-ink-950">{s.title}</h2>
+          <p class="mt-2.5 leading-relaxed text-slate-600">{s.text}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-24 grid items-start gap-12 lg:grid-cols-5">
+      <div class="lg:col-span-2" data-reveal>
+        <p class="text-sm font-extrabold uppercase tracking-[0.25em] text-accent-500">The iApply journey</p>
+        <h2 class="mt-3 font-display text-4xl font-extrabold tracking-tight text-ink-950">
+          Six steps to<br /><span class="text-gradient-red">your offer letter</span>
+        </h2>
+        <p class="mt-4 leading-relaxed text-slate-600">
+          Complex processes, made simple and clear. You always know what happens next,
+          what it costs, and what we need from you.
+        </p>
+        <a href="/free-consultation/" class="btn-gold mt-7 inline-block rounded-full px-7 py-3.5 font-display font-bold text-white">
+          Start Step 1 — Free
+        </a>
+      </div>
+      <ol class="relative space-y-8 lg:col-span-3">
+        <span class="absolute bottom-2 left-[23px] top-2 w-0.5 bg-gradient-to-b from-accent-500 via-brand-300 to-brand-100"></span>
+        {journey.map((j, i) => (
+          <li data-reveal data-reveal-delay={String(i * 0.06)} class="relative flex gap-6 pl-2">
+            <span class="z-10 grid h-12 w-12 shrink-0 place-items-center rounded-full bg-ink-900 font-display text-lg font-extrabold text-white shadow-lg shadow-ink-900/30 ring-4 ring-[#f4f6fb]">
+              {i + 1}
+            </span>
+            <div class="pt-1.5">
+              <h3 class="font-display text-lg font-bold text-ink-950">{j.step}</h3>
+              <p class="mt-1 leading-relaxed text-slate-600">{j.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</BaseLayout>
